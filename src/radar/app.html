@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+  <meta charset='utf-8'>
+  <title>RADAR</title>
+
+  <script>
+    var resLoadErrorAlerted = false;
+    function onResLoadError() {
+      if (!resLoadErrorAlerted) {
+        resLoadErrorAlerted = true;
+        alert('This page did not load correctly. Try reloading.');
+      }
+    }
+
+    var appConfig = {
+      baseUrl: '/services/radar/',
+      userServiceBaseUrl: '/services/user/'
+    };
+  </script>
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel='stylesheet' href='app.css' onerror='onResLoadError()'>
+  <link rel='stylesheet' href='../utils/utils.css' onerror='onResLoadError()'>
+
+  <script type='module' src='u-radar.js' onerror='onResLoadError()'></script>
+</head>
+
+<body>
+  <div id='appContainer' style='display:none;'>
+    <u-radar></u-radar>
+  </div>
+</body>
+
+</html>

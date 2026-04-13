@@ -1,0 +1,214 @@
+  .loading {
+    text-align: center;
+    line-height: 32px;
+    position: fixed;
+    background: #fdfdfdaa;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+  }
+  
+  .loading * {
+    vertical-align: middle;
+    margin: 0 5px;
+  }
+  
+  .spinner {
+    position: relative;
+    top: 50%;
+    margin: -50px auto auto auto;
+    width: 100px;
+    height: 100px;
+  }
+  
+  .spinner svg {
+    animation: 2s linear infinite svg-animation;
+    max-width: 100px;
+    zoom: reset;
+  }
+  
+  @keyframes svg-animation {
+    0% {
+      transform: rotateZ(0deg);
+    }
+    100% {
+      transform: rotateZ(360deg)
+    }
+  }
+  
+  .spinner circle {
+    animation: 1.4s ease-in-out infinite both circle-animation;
+    display: block;
+    fill: transparent;
+    stroke: #2f3d4c;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 280;
+    stroke-width: 10px;
+    transform-origin: 50% 50%;
+  }
+  
+  @keyframes circle-animation {
+    0%,
+    25% {
+      stroke-dashoffset: 280;
+      transform: rotate(0);
+    }
+  
+    50%,
+    75% {
+      stroke-dashoffset: 75;
+      transform: rotate(45deg);
+    }
+  
+    100% {
+      stroke-dashoffset: 280;
+      transform: rotate(360deg);
+    }
+  }
+
+  .glass {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 98;
+    background: rgba(100, 100, 100, 0.6);
+  }
+  
+  .popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    background: #ffffff;
+    z-index: 100;
+    box-shadow: 0px 0px 6px 1px rgba(0,0,0,0.16);
+    border-radius: 2px;
+    max-width: 100%;
+    max-height: 100%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .closePopup {
+    cursor: pointer;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 40px;
+    width: 40px;
+    color: #4d5763;
+    opacity: .75;
+    z-index: 99;
+    line-height: 40px;
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  
+  .closePopup:hover, .closePopup:focus {
+    opacity: 1;
+  }
+
+  @media (max-width : 600px) {
+
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transform: none;
+      box-shadow: none;
+      border-radius: 0;
+      bottom: 0;
+      height: 100vh;
+      max-height: 100vh;
+      transform: translate3d(0,0,0);
+    }
+
+    .glass {
+      background: #ffffff;
+      height: 150vh;
+      transform: translate3d(0,0,0);
+    }
+
+    html.noscroll{
+      
+    }
+    
+    html.noscroll body {
+      height: 101vh !important;
+    }
+
+    html.curtailHeight, html.curtailHeight body, html.curtailHeight .popup {
+      /*height: 100% !important;*/
+    }
+
+    html.curtailHeight .popup {
+      height: 100% !important;
+    }
+  }
+
+  .alertWindow, .confirmWindow {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transform: none;
+      box-shadow: none;
+      border-radius: 0;
+      background: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+  .alertWindow .container, .confirmWindow .container {
+    border-radius: 3px;
+    border: 1px solid #4d5763;
+    background: #ffffff;
+    box-shadow: 0px 2px 7px 2px #c0c0c0;
+    max-width: 600px;
+    line-height: 1.5;
+    margin: 10px 20px;
+  }
+
+  .alertWindow .message, .confirmWindow .message {
+    padding: 30px 20px;
+  }
+
+  .alertWindow .buttonContainer, .confirmWindow .buttonsContainer {
+    text-align: right;
+    padding: 10px 20px 20px 20px;
+  }
+
+  .alertWindow button.acknowledge, .confirmWindow button.confirm, .confirmWindow button.cancel {
+    display: inline-block;
+    font-size: 1.2rem;
+    border-radius: 7px;
+    color: #ffffff;
+    border: 1px solid #1976d2;
+    text-align: center;
+    padding: 5px 45px;
+    font-family: inherit;
+    background: #1976d2;
+    line-height: 28px;
+  }
+
+  .confirmWindow button.confirm, .confirmWindow button.cancel {
+    padding: 5px 15px;
+    min-width: 90px;
+  }
+
+  .confirmWindow button.confirm {
+    margin-left: 15px;
+  }
+
+  .confirmWindow button.cancel {
+    background: #ffffff;
+    color: #1976d2;
+  }
